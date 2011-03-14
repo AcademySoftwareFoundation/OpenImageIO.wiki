@@ -9,6 +9,12 @@ Hint: don't submit a proposal that cuts and pastes from the previous paragraph. 
 
 Requirements: C++, knowledge of (or willingness to learn) the picayune details of one or more image file formats.
 
+##Image algorithms
+
+Add a variety of image processing algorithms to ImageBufAlgo.h.  A great example would be resizing with good filter control, arbitrary rotation, etc.  This could be combined with a significant overhaul of the iprocess utility.  Applicants should be prepared to propose a specific set of operations, with justifications for selecting them as well as a thorough understanding of the implementation details.
+
+Requirements: C++, knowledge of image processing and sampling.
+
 ##iv viewer thumbnail view
 
 Enhancement to the iv viewer to add a thumbnail view window for managing multiple images simultaneously. We want a separate window that shows thumbnails of the loaded images, selection of a subset of loaded images from thumbnails, and extension of various exting operations to apply to multiple selected images.
