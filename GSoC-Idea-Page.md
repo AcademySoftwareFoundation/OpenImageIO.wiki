@@ -9,6 +9,15 @@ Hint: don't submit a proposal that cuts and pastes from the previous paragraph. 
 
 Requirements: C++, knowledge of (or willingness to learn) the picayune details of one or more image file formats.
 
+
+##Overhaul iprocess
+
+We have a really lame command-line utility called "iprocess" that looks like it was the beginning of an image processing utility that was abandoned after about a week of work.  It's in a sorry state.
+
+This project would Refactor iprocess into a generic tool that will process an arbitrary chain of image processing commands (leveraging ImageBufAlgo).  The command-line argument parser will probably need to
+be extended to handle optional and positional arguments.  It's possible that in the process, the best approach is to combine iprocess and iconvert into one program, but there is some debate about whether that's a good idea (and we would want you to be part of that debate).
+
+
 ##Image algorithms
 
 Add a variety of image processing algorithms to ImageBufAlgo.h.  A great example would be resizing with good filter control, arbitrary rotation, etc.  This could be combined with a significant overhaul of the iprocess utility.  Applicants should be prepared to propose a specific set of operations, with justifications for selecting them as well as a thorough understanding of the implementation details.
