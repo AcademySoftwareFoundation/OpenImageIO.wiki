@@ -74,3 +74,4 @@ Sure, why not? I don't know if this is even remotely feasible. But it might be a
 ##Your idea
 
 Go ahead and suggest something else. Also, there's a much more extensive list of smaller and lower-priority tasks that can be found in our ticket system.
+Please post a link or a technical explanation of how to submit an idea.
