@@ -1,11 +1,11 @@
 ##More image plugins
 
 OIIO uses a plugin system to implement input/output of individual image file formats. It would be great for somebody to write additional plugins to expand the range of formats we allow.
-High-priority formats include PSD, finishing the Cineon plugin, GIF, XBM/XPM. Other formats would be welcome, too, including various RAW camera formats.
+High-priority formats include RLA, PSD, finishing the Cineon plugin, GIF, XBM/XPM, DICOM. Other formats would be welcome, too, including various RAW camera formats.
 
 Volunteers need not implement all of these. Doing just one important/hard one, or 2 medium difficulty ones would be a great summer project. Also, we may accept more than one student working on format plugins, if they are working on different ones.
 
-Hint: don't submit a proposal that cuts and pastes from the previous paragraph. If you want to write plugins, decide exactly which ones and justify your choice -- WHY that format is strategically important to OIIO, who uses it, what is involved in supporting it well, what is your strategy for implementation.
+Hint: don't submit a proposal that cuts and pastes from the previous paragraphs. If you want to write plugins, decide exactly which ones and justify your choice -- WHY that format is strategically important to OIIO, who uses it, what is involved in supporting it well, what is your strategy for implementation.
 
 Requirements: C++, knowledge of (or willingness to learn) the picayune details of one or more image file formats.
 
@@ -45,6 +45,13 @@ Requirements: C++, some Qt, some GLSL, knowledge of the principles of color scie
 Our ImageBuf class currently is very good a using the ImageCache underneath for ImageBuf's that are only being read, but any time you write into an ImageBuf, the whole thing has to reside in memory. It would be great to restructure ImageBuf/ImageCache so that it was possible to also *write* huge images without their needing to stay resident in RAM.
 
 Requirement: C++, strong algorithmic skills
+
+##Shadow mapping
+
+The TextureSystem component of OpenImageIO does great 2D texture sampling and directional environment mapping.  There are API calls that imply that it should be able to do shadow map lookups, but this is currently unimplemented.  It would be great for somebody to make that work so that renderers using OIIO could count on it for shadow mapping.
+
+Requirement: C++, knowledge of computer graphics and shadow mapping techniques
+
 
 ##Procedural and REST-ful images
 
