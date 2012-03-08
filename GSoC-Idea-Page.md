@@ -1,7 +1,7 @@
 ##More image plugins
 
 OIIO uses a plugin system to implement input/output of individual image file formats. It would be great for somebody to write additional plugins to expand the range of formats we allow.
-High-priority formats include GIF, XBM/XPM, DICOM. Other formats would be welcome, too, including various RAW camera formats.
+High-priority formats include GIF, XBM/XPM, DICOM, various camera RAW formats. Other format suggestions would be welcome, too -- tell us what we're missing that would be helpful.
 
 Volunteers need not implement all of these. Doing just one important/hard one, or 2 medium difficulty ones would be a great summer project. Also, we may accept more than one student working on format plugins, if they are working on different ones.
 
@@ -47,8 +47,14 @@ Our iv viewer is not the peppiest thing around.  It could use some extra love to
 
 Before making this proposal, you should use iv a bit and have some intelligent things to say about where it excels, where it lags, and what you intend to do about it.
 
-Requirements: C++, Qt, GLSL.
+Requirements: C++, Qt, OpenGL/GLSL.
 
+
+##iv playback
+
+Enhancement to the iv viewer to allow an image sequence to be played back at a reliable speed.  It doesn't (and shouldn't) be a full-featured movie player -- that's not really iv's design goal -- but often it is used to view a sequence of stills and so should have some basic abilities to play them at speed when they represent all the frames of a shot.
+
+Requirements: C++, Qt, maybe some OpenGL/GLSL.
 
 
 ##iv color profiles/LUTs and more color management
@@ -59,7 +65,7 @@ Implement professional quality color reproduction for the iv viewer.  Sub-projec
 * Use of ICC profiles to tune to the specific display.
 * Tone mapping (one or more algorithms) for decent representation of high-dynamic-range (HDR) images on standard displays.
 
-Requirements: C++, some Qt, some GLSL, knowledge of the principles of color science.
+Requirements: C++, some Qt, some OpenGL/GLSL, knowledge of the principles of color science.
 
 ##Caching for writable ImageBuf's
 
