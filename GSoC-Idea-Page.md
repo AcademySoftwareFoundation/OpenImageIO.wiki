@@ -1,7 +1,7 @@
 ##More image plugins
 
 OIIO uses a plugin system to implement input/output of individual image file formats. It would be great for somebody to write additional plugins to expand the range of formats we allow.
-High-priority formats include RLA, PSD, finishing the Cineon plugin, GIF, XBM/XPM, DICOM. Other formats would be welcome, too, including various RAW camera formats.
+High-priority formats include GIF, XBM/XPM, DICOM. Other formats would be welcome, too, including various RAW camera formats.
 
 Volunteers need not implement all of these. Doing just one important/hard one, or 2 medium difficulty ones would be a great summer project. Also, we may accept more than one student working on format plugins, if they are working on different ones.
 
@@ -10,14 +10,11 @@ Hint: don't submit a proposal that cuts and pastes from the previous paragraphs.
 Requirements: C++, knowledge of (or willingness to learn) the picayune details of one or more image file formats.
 
 
-##Overhaul iprocess and/or implement image algorithms.
+##Additional image algorithms and oiiotool functionality
 
-We have a really lame command-line utility called "iprocess" that looks like it was the beginning of an image processing utility that was abandoned after about a week of work.  It's in a sorry state.
+We have a command-line utility called "oiiotool" (and, internally, a set of image operations under the ImageBufAlgo namespace, that operate on ImageBuf objects) that can do a bunch of image processing operations in a scriptable way.  Currently, it's just the basics -- file and data format conversion, changing metadata, rotating or resizing, cropping, color space conversion, that kind of thing.  But it only scratches the surface of what the tool could grow into.
 
-This project would refactor iprocess into a generic tool that will process an arbitrary chain of image processing commands (leveraging ImageBufAlgo).  The command-line argument parser will probably need to
-be extended to handle optional and positional arguments.  It's possible that in the process, the best approach is to combine iprocess and iconvert into one program, but there is some debate about whether that's a good idea (and we would want you to be part of that debate).
-
-This improved command-line program would need to actually perform some of the most useful image operations.  (Which may need to first be implemented in ImageBufAlgo.h and related files).  We don't aim to be a comprehensive image processing or compositing program.  But a basic tool that would allow things like basic cut/paste, cropping, channel selection, "over" compositing, high-quality rotations and resizing, tone mapping, etc., would be very helpful.
+There's no limit to what can and should be added to this tool.  Just as a few examples: compositing operations (over, in, out, etc.), text captioning, various intensity adjustments (contrast stretching, color remapping, histogram equalization), image repair (median filtering, de-noising), edge detection, image enhancement, etc.
 
 Applicants should be prepared to propose a specific set of operations, with justifications for selecting them as well as a thorough understanding of the implementation details.  Be sensitive when proposing algorithms -- we'll prefer proposals that make a solid but incremental and sensible step forward for OIIO and that are likely to be widely useful (especially for OIIO's active user base of VFX studios).  Proposing to implement a fancy algorithm from your thesis, that nobody has heard of and has no obvious VFX use, is in many ways less interesting to us than something simple but undeniably useful, such as a blazingly fast super high quality resize operation.  
 
@@ -25,9 +22,10 @@ I like to explain that OIIO (like any software) is like a jigsaw puzzle in the p
 
 Requirements: C++, knowledge of image processing and sampling.
 
+
 ##iv viewer thumbnail view
 
-Enhancement to the iv viewer to add a thumbnail view window for managing multiple images simultaneously. We want a separate window that shows thumbnails of the loaded images, selection of a subset of loaded images from thumbnails, and extension of various exting operations to apply to multiple selected images.
+Enhancement to the iv viewer to add a thumbnail view window for managing multiple images simultaneously. We want a separate window that shows thumbnails of the loaded images, selection of a subset of loaded images from thumbnails, and extension of various existing operations to apply to multiple selected images.
 
 Requirements: C++, Qt.
 
@@ -42,11 +40,22 @@ They key to the thumbnail view project is going to be a few details, I think:
 A good proposal would lay out a comprehensive design for how it all should work, with justifications for the design decisions and a concrete plan of attack.
 
 
-##iv color profiles/LUTs
-Implement professional quality color reproduction for the iv viewer. Sub-projects may include:
 
-* Integration of [OpenColorIO](http://www.opencolorio.org/), if anything is left to do.
-* Correct handling of the AdobeRGB, Rec709, and KodakLog (we draw linear, gamma-corrected, and sRGB properly now).
+##iv speed overhaul
+
+Our iv viewer is not the peppiest thing around.  It could use some extra love to find out in what ways it is less responsive speed-wise than we would prefer, and then address its optimization.  We want it to be super fast and responsive.
+
+Before making this proposal, you should use iv a bit and have some intelligent things to say about where it excels, where it lags, and what you intend to do about it.
+
+Requirements: C++, Qt, GLSL.
+
+
+
+##iv color profiles/LUTs and more color management
+Implement professional quality color reproduction for the iv viewer.  Sub-projects may include:
+
+* Integration of [OpenColorIO](http://www.opencolorio.org/) into iv (we currently rely on it for color conversion in oiiotool, but haven't yet made it part of the viewer).
+* More smarts with image formats that store their color primaries.
 * Use of ICC profiles to tune to the specific display.
 * Tone mapping (one or more algorithms) for decent representation of high-dynamic-range (HDR) images on standard displays.
 
@@ -54,7 +63,9 @@ Requirements: C++, some Qt, some GLSL, knowledge of the principles of color scie
 
 ##Caching for writable ImageBuf's
 
-Our ImageBuf class currently is very good a using the ImageCache underneath for ImageBuf's that are only being read, but any time you write into an ImageBuf, the whole thing has to reside in memory. It would be great to restructure ImageBuf/ImageCache so that it was possible to also *write* huge images without their needing to stay resident in RAM.
+Our ImageBuf class currently is very good a using the ImageCache underneath for ImageBuf's that are only being read.  In that way, an application can open thousands of images totaling hundreds of GB to multi-TB data sets while using a very small in-memory footprint and without the application itself needing to know anything about how the caching works, which files are actually currently open or which tiles reside in memory, etc.  
+
+But any time you write into an ImageBuf, the whole thing has to reside in memory. It would be great to restructure ImageBuf/ImageCache so that it was possible to also *write* huge images without their needing to stay resident in RAM.
 
 They key to this is a detailed proposal that foresees all the tricky design decisions: where do the tiles reside when paged out? how will they be cleaned up after exit?  after crash?  how to avoid collisions among multiple OIIO application instances running simultaneously on the same machine?  how to tune performance?  can it be done without a significant change to the ImageBuf API?  can it be done without severely degrading the performance of images small enough to fit in main memory?
 
@@ -77,11 +88,20 @@ Requirement: C++, good imagination
 
 ##maketx enhancements
 
-"maketx" is our tool to turn image files into tiled, multiresolution texture maps.
 There are several maketx projects that would be very helpful:
 
-* Memory efficiency: it would be nice to have maketx able to convert truly huge ("gigapixel") images while keeping a reasonable memory footprint. Currently, it needs to hold at least the top level of the mipmap entirely in memory.
-* Conversion of various environment map formats: it would be nice to have modes where a variety of environment map formats (spherical, light probes, etc.) could be converted into either latlong or cube map.
+##maketx memory efficiency for huge images
+
+"maketx" is our tool to turn image files into tiled, multiresolution texture maps.
+
+It would be nice to have maketx able to convert truly huge ("gigapixel") images while keeping a reasonable memory footprint. Currently, it needs to hold at least the top level of the mipmap entirely in memory.  Any speed enhancements of maketx would also be welcome.
+
+Requirements: C++, some knowledge/interest of texture mapping issues.
+
+
+##maketx conversion of different environment map formats
+
+Conversion of various environment map formats: it would be nice to have modes where a variety of environment map formats (spherical, light probes, etc.) could be converted into either latlong or cube map.
 
 Requirements: C++, some knowledge/interest of texture mapping issues.
 
@@ -95,14 +115,10 @@ OK, I'm just making stuff up at this point.  I don't know if there's a useful pr
 Requirements: C++, lots of experience with OpenCV.
 
 
-##OIIO plugins for Firefox or Chrome
 
-This would give CG companies ability to view high-end 'Hollywood' file formats (and correct metadata handling!) in their browsers. It's a bit whimsical, but it might be a good SOC candidate.
-Requirements: Experience writing Firefox or Chrome plugins.
+##Android or iOS ports
 
-##Android port
-
-Sure, why not? I don't know if this is even remotely feasible. But it might be a fun thing to have working.
+Sure, why not? I don't know if this is even remotely feasible. But it might be a fun thing to have working.  It may be nothing more than an OIIO-API wrapper around the native libraries for those platforms, but even that might be very helpful as a way to make apps that are more portable among the various mobile and desktop systems.
 
 ##Your idea
 
