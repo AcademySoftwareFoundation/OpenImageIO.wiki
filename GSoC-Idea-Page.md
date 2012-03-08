@@ -92,9 +92,6 @@ An ImageInput doesn't need to read a file -- it can come up with any method it l
 
 Requirement: C++, good imagination
 
-##maketx enhancements
-
-There are several maketx projects that would be very helpful:
 
 ##maketx memory efficiency for huge images
 
