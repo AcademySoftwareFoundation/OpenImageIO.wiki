@@ -54,6 +54,10 @@ Requirements: C++, Qt, OpenGL/GLSL.
 
 Enhancement to the iv viewer to allow an image sequence to be played back at a reliable speed.  It doesn't (and shouldn't) be a full-featured movie player -- that's not really iv's design goal -- but often it is used to view a sequence of stills and so should have some basic abilities to play them at speed when they represent all the frames of a shot.
 
+This differs from iv's existing "slide mode" (which simply cycles through displaying loaded images with n seconds delay between subsequent images), which will surely be made obsolete by this project.  A better playback mode will need to be a correctly-timed, capable of frame accurate playback at 24 or 30 fps for 2048-res images, and will have "movie player-like" controls (play, stop, forward, back, advance frame, etc.).  It differs from most other movie players (such as VLC) by having all of iv's other properties and features, such as HDR display, OpenColorIO color management, pan, zoom, stop adjustments, channel selection, pixel view, etc.
+
+This will be a challenging project, don't underestimate the challenges of making a large stack of big images play smoothly at a defined frame rate without hiccups.
+
 Requirements: C++, Qt, maybe some OpenGL/GLSL.
 
 
@@ -66,6 +70,7 @@ Implement professional quality color reproduction for the iv viewer.  Sub-projec
 * Tone mapping (one or more algorithms) for decent representation of high-dynamic-range (HDR) images on standard displays.
 
 Requirements: C++, some Qt, some OpenGL/GLSL, knowledge of the principles of color science.
+
 
 ##Caching for writable ImageBuf's
 
