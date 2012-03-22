@@ -82,6 +82,16 @@ They key to this is a detailed proposal that foresees all the tricky design deci
 
 Requirement: C++, strong algorithmic skills
 
+
+##Ptex images and texturing
+
+We have a preliminary [Ptex](http://ptex.us/) reader, but it's very rough.  It could use a lot more work, tests, a working Ptex writer, extensions to handle correct texturing with filtering across the face boundaries, etc.
+
+If you don't know what Ptex is, this project may not be for you.  But if you do, and would like OIIO to better support it, this would be a great project.
+
+Requrements: C++, knowledge of texture mapping, familiarity with Ptex
+
+
 ##Shadow mapping
 
 The TextureSystem component of OpenImageIO does great 2D texture sampling and directional environment mapping.  There are API calls that imply that it should be able to do shadow map lookups, but this is currently unimplemented.  It would be great for somebody to make that work so that renderers using OIIO could count on it for shadow mapping.
