@@ -37,7 +37,7 @@ If you have code that needs to work with both OIIO 1.8 and 2.0, you can use this
         ImageInput::destroy(in);
     #endif
 
-The `auto` will catch the result of open() (or create()) regardless of it's a raw pointer or a unique_ptr. You only need to destroy() the raw pointer, which is the case if OIIO_VERSION < 10903. But if you are confident that your code will _only_ need to support OIIO 2.0 or newer, then you don't need the `#if` or the `destroy` at all
+The `auto` will catch the result of open() (or create()) regardless of it's a raw pointer or a unique_ptr. You only need to destroy() the raw pointer, which is the case if OIIO_VERSION < 10903. But if you are confident that your code will _only_ need to support OIIO 2.0 or newer, then you don't need the `#if` or the `destroy` at all.
 
 
 ## Possible break: `ustring` cast to int has been removed
@@ -65,3 +65,8 @@ to
 
     if (v.empty()) { ... }
 
+# Python changes
+
+
+
+# Improve your C++ life with ImageBufAlgo
