@@ -65,8 +65,76 @@ to
 
     if (v.empty()) { ... }
 
+
+
 # Python changes
 
+The Python bindings have undergone a significant overhaul. Here are the things that will require changes for OIIO 2.0:
+
+
+## Additional, More Pythonic ImageBufAlgo returns results directly
+
+ImageBufAlgo functions tended to require some very non-Pythonic constructs, by passing a _result_ reference that was already a constructed (but empty) ImageBuf. For example:
+
+    # assume imageA and imageB are ImageBuf
+    result = ImageBuf()    # make a placeholder
+    ImageBufAlgo.add (result, imageA, imageB)
+
+Now, each of these ImageBufAlgo functions additionally has a variant that takes only the input arguments and directly returns the result. So you can do this:
+
+    result = ImageBufAlgo.add (imageA, imageB)
+
+This kind of change has been made for every IBA function. The old forms still exist, and are sometimes useful, but we think that most users will prefer the new ones in most situations.
+
+Similarly, `ImageBufAlgo.compare()` and `computePixelStats()` used to take a `CompareResults` or `PixelStats` reference, respectively. Now they additionally have varieties that will directly return the object:
+
+    # OLD:
+      comp = OpenImageio.CompareResults()
+      ImageBufAlgo.compare (imageA, imageB, failthresh, warnthresh, comp)
+
+      stats = OpenImageIO.PixelStats()
+      ImageBufAlgo.computePixelStats (imageA, stats)
+
+This has been changed to the more intuitive:
+
+    # NEW:
+    comp = ImageBufAlgo.compare (imageA, ImageB, failthresh, warnthresh)
+
+    stats = ImageBufAlgo.computePixelStats (imageA)
+
+
+## You can refer to types using strings
+
+Places that previously took a TypeDesc, like this awkward nonsense:
+
+    buf = ImageBuf(...)
+    buf.read (convert=OpenImageIO.TypeDesc(OpenImageIO.UINT8))
+
+Ick! Now you can name the type with a string
+
+    buf.read (convert='uint8')
+
+Other type names you will frequently encounter are: 'float', 'uint16', 'half'.
+
+Pretty much anyplace in the OIIO Python APIs that required a TypeDesc will now alternately accept a string.
+
+## Passing arrays of pixels is now done with NumPy ndarray
+
+Functions that took or returned actual pixel data, such as `ImageOutput.write_scanline()` or `ImageBuf.get_pixels()`, used to pass this data back and forth using an old fashioned Python `array.array`, laying out all the values sequentially.
+
+In OIIO 2.0, any time you pass blocks of pixels, you do it with a NumPy ndarray. For example,
+
+    imgin = ImageInput.open (...)
+    pixels = imgin.read_image()
+
+At this point, pixels[0] would be an array.array, and pixels[0] would contain the first channel of the first pixel in the first row and column, etc.
+
+NEW:
+
+    imgin = ImageInput.open (...)
+    pixels = imgin.read_image()
+
+Yeah, looks the same, right? But `pixels` is now a NumPy ndarray, and it is indexed as `[y][x][channel]`. So, for example, `pixels[13][0][2]` would be the blue (channel 2, remember indexing starts with 0) value for the pixel in the leftmost (0) column of row 13 (remember again that they start with 0).
 
 
 # Improve your C++ life with ImageBufAlgo
