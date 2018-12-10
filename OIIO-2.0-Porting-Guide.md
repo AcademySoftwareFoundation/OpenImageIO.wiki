@@ -138,3 +138,33 @@ Yeah, looks the same, right? But `pixels` is now a NumPy ndarray, and it is inde
 
 
 # Improve your C++ life with ImageBufAlgo
+
+Just like with Python, the C++ interface for ImageBufAlgo always looked like this:
+
+    ImageBuf A, B, Result;
+    ImageBufAlgo::function (Result, A, B);
+
+But now there is an additional simpler version:
+
+    ImageBuf Result = ImageBufAlgo::function (A, B);
+
+Three notes:
+
+(a) No, this is not expensive and does not make any extra copies or additional allocation. Thank you, C++ "move semantics"!
+
+(b) The original form is still very useful if you are _accumulating_ into an image and wish to avoid extra allocations, for example, to add A, B, C, D:
+
+    ImageBufAlgo::add (Result, A, B);
+    ImageBufAlgo::add (Result, Result, C);
+    ImageBufAlgo::add (Result, Result, D);
+
+If you did the "assignment form each time, you would make some unnecessary allocations and copies. But _most_ of the time, the new simple way is preferable, and certainly makes your code easier to read.
+
+(c) You might be wondering, "but the old kind returned a bool indicating if there was an error, the new form returns the result ImageBuf, so how do I know if there was an error?"
+
+Answer: errors will be registered with the result, so you can check:
+
+    ImageBufAlgo::add (Result, A, B);
+    if (R.has_error())
+        std::cout << "add error: " << R.geterror() << "\n";
+
