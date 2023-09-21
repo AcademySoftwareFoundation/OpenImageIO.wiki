@@ -49,6 +49,15 @@ Let's suggest a couple that are *evergreen*, meaning that the issue describes a 
      - Make sure most of the code in the docs is tested, and works for sure, and by being incorporated into the testsuite, can never become "obsolete" (for example, by the APIs changing but the examples in the docs docs don't change to match).
      - Beef up the testsuite with more examples, better code coverage in the tests -- without having to write new tests from scratch, but merely take code already existing in the docs.
 
+3. Something else that you pick
+
+   Does it have to be something we suggest above? No.
+
+   Does it have to be something we marked as "good first issue?"  No.
+
+   Can it be something that's not a currently filed issue at all? Yes!
+
+   Can it be something that *you* have a particular interest in, because it's related to how you or your company use OpenImageIO? YES YES YES! This would be the ideal case.
 
 
 
