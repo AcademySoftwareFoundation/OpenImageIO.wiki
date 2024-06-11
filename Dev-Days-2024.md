@@ -53,8 +53,11 @@ Let's suggest a couple that are *evergreen*, meaning that the issue describes a 
 
    Can it be something that *you* have a particular interest in, because it's related to how you or your company use OpenImageIO? YES YES YES! This would be the ideal case.
 
+## Get set up ahead of time
 
+There will be a decent amount of prep work and setup required to get your development environment ready to contribute. Please don't underestimate this time - if it's your first time building a project from source, please allow yourself at least a few day's time to familiarize yourself with CMake (helpful documentation is available on the main Dev Days Wiki). Even if you're more experienced with the build process, please allow a few hours for setup, in case you run into issues specific to OIIO and/or your platform. We provide build instructions for Linux, Mac, and Windows, but cannot reasonably test for all permutations within them. For OIIO (like most ASWF projects), please keep in mind that the majority of our developers are based on Linux or Mac development environments. We will do our best to assist with Windows, but please allow ample time. 
 
+We suggest going through the process of cloning, forking, building, and figuring out how to submit a PR *PRIOR* to the actual Dev Days event, so that your time can be actually spent working on your issue, vs. debugging setup. We recognize that the learning curve for getting ready to contribute is steep - but know that once it's working, it will rarely change! It's like riding a bike. And we're here to help - so please reach out.
 
 
 
