@@ -20,10 +20,10 @@ This is for you to get something out of, but it's also for us as a company. Thes
 
 ## Preparation, if you are interested
 
-- Check out https://wiki.aswf.io/display/DEVDAYS/ASWF+DEV+DAYS+2024, they will (when we get a little closer) have a form to sign up.
+- Check out [the ASWF Dev Days site](devdays.aswf.io) and [blog post](https://www.aswf.io/blog/devdays2024/), they will have a link to a form to sign up.
 - Choose a project (probably OIIO if you're reading this here) that you'd like to learn more about by working on for a day.
 - If you're doing this at work, arrange with your supervisor to get the time on those days to work on it, duh, and also your company may need to do some advance work to ensure you have permissions to work on the project, get CLAs signed, etc. Just check with whoever seems to be experienced with open source at your company to have them tell you what, if anything, you need to do. If you are a student or independent, or know for sure that things you work on in open source are your own, then you can skip this step.
-- Between now and Sep 25, figure out how to check out and build the project so you aren't fumbling with that for the first time on the work day.
+- Between now and Sep 26 (I advise as early as possible), figure out how to check out and build the project so you aren't fumbling with that for the first time on the work day. Many people have unwisely waited until the last day and then never completed their task because they spent the day doing basics like installing dependencies or figuring out for the first time how to compile C++ code.
 - Choose a *task*. See below.
 
 
@@ -40,10 +40,18 @@ Let's suggest a couple that are *evergreen*, meaning that the issue describes a 
    We have a [detailed explanation](https://github.com/AcademySoftwareFoundation/OpenImageIO/wiki/Converting-documentation-examples-to-tests) on our Wiki.
 
    Basically, the task is to take a code example from the documentation, and turn it into a testsuite entry, debugging/fixing if necessary (then changing the docs to just include the test by reference, so it's not duplicated). The point here is:
-     - Make sure most of the code in the docs is tested, and works for sure, and by being incorporated into the testsuite, can never become "obsolete" (for example, by the APIs changing but the examples in the docs docs don't change to match).
+     - Make sure most of the code in the docs is tested, and works for sure, and by being incorporated into the testsuite, can never become "stale" (for example, by the APIs changing but the examples in the docs docs don't change to match).
      - Beef up the testsuite with more examples, better code coverage in the tests -- without having to write new tests from scratch, but merely take code already existing in the docs.
 
-2. Something else that you pick
+2. [Great Big iv Wish List #2058](https://github.com/OpenImageIO/oiio/issues/2058)
+
+   There are a variety of small suggested improvements to `iv`, our sample image viewer, that would improve its capabilities or the user experience. Any one of them would make an ideal Dev Days project for somebody who already has experience with C++ Qt GUI applications.
+
+3. [Add self-building abilities for more dependencies #4387](https://github.com/OpenImageIO/oiio/issues/4387)
+
+   We recently modified OIIO's CMake-based build system to have capabilities to download and self-build certain dependencies if they are not found. It would be great to expand this to more of our dependencies. The PR #4387 lists several of these. Any one of them is a perfect 1-day project for somebody who knows CMake and has some patience for figuring out package build difficulties. There are several examples of packages we do this with, so you're not starting from scratch, and no actual knowledge of OIIO code internals is needed. You don't even need to know C++ (though it helps if you have build a few C++ projects from source using CMake).
+
+4. Something else that you pick
 
    Does it have to be something we suggest above? No.
 
