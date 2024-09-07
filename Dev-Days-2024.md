@@ -2,9 +2,9 @@ Hello, and welcome to [ASWF Dev Days](https://wiki.aswf.io/display/DEVDAYS/ASWF+
 
 ## What is this?
 
-The ASWF is organizing an event called "Dev Days," which is kind of a hackathon with the goal of getting a bunch of people who haven't contributed to these projects (or maybe any open source project) to pick a "1-day" task and make their first contribution. It's scheduled for September 25-26, 2024 (you pick whichever day or time split is convenient to you). During that time, the senior developers of the project will be monitoring the mail list, Slack, and GitHub, standing by to answer questions and help you through the process. 
+The ASWF is organizing an event called "[Dev Days](https://devdays.aswf.io)," which is kind of a hackathon with the goal of getting a bunch of people who haven't contributed to these projects (or maybe any open source project) to pick a "1-day" task and make their first contribution. It's scheduled for September 26-27, 2024 (you pick whichever day or time split is convenient to you). During that time, the senior developers of the project will be monitoring the mail list, Slack, and GitHub, standing by to answer questions and help you through the process. 
 
-Check out [the ASWF Dev Days site](https://wiki.aswf.io/display/DEVDAYS/ASWF+DEV+DAYS+2024) and the participating projects, and if you are interested in participating, please register! If you have questions, please reach out, or join the #devdays slack channel on the [ASWF Slack](http://slack.aswf.io/) instance.
+Check out [the ASWF Dev Days site](devdays.aswf.io) and [blog post](https://www.aswf.io/blog/devdays2024/) and the participating projects, and if you are interested in participating, please register! If you have questions, please reach out, or join the `#devdays` slack channel on the [ASWF Slack](http://slack.aswf.io/) instance.
 
 If you're reading this, you're probably interested in contributing to OpenImageIO. So also say hi on our Slack or mail list, introduce yourself, and let us know what you'd like to work on (or ask for advice on what to work on).
 
